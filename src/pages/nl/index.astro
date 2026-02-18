@@ -1,0 +1,168 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ValueCard from '../../components/ValueCard.astro';
+import CTA from '../../components/CTA.astro';
+import StatCounter from '../../components/StatCounter';
+import { t } from '../../i18n/index';
+import { services } from '../../data/services';
+import { stats, values } from '../../data/company';
+import { SITE_DESCRIPTION_NL } from '../../utils/constants';
+
+const locale = 'nl';
+const translations = t(locale);
+---
+
+<PageLayout title="Startpagina" description={SITE_DESCRIPTION_NL} locale={locale}>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center bg-navy overflow-hidden">
+    <!-- Background image -->
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 opacity-30" style="background-image: url('/images/hero/hero-collage.png'); background-size: cover; background-position: center;"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/90 via-navy/70 to-navy/95"></div>
+    </div>
+    <!-- Geometric overlay -->
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 30% 50%, rgba(200, 151, 43, 0.08) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(27, 67, 50, 0.08) 0%, transparent 60%);"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white mb-6 leading-tight">
+        {translations.home.heroTitle}
+      </h1>
+
+      <p class="text-lg sm:text-xl lg:text-2xl text-white/70 max-w-3xl mx-auto mb-10 leading-relaxed">
+        {translations.home.heroSubtitle}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/nl/diensten/" class="inline-flex items-center justify-center px-8 py-4 bg-gold text-white font-semibold rounded-lg hover:bg-gold-dark transition-all duration-300 shadow-lg hover:shadow-xl text-lg">
+          {translations.home.heroCta1}
+          <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/nl/contact/" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-300 text-lg">
+          {translations.home.heroCta2}
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </div>
+  </section>
+
+  <!-- Intro + Stats Section -->
+  <section class="py-20 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text mb-6">
+            {translations.home.introTitle}
+          </h2>
+          <p class="text-lg text-text-muted leading-relaxed mb-6">
+            {translations.home.introText}
+          </p>
+          <a href="/nl/over-ons/" class="inline-flex items-center text-gold font-semibold hover:text-gold-dark transition-colors">
+            {translations.home.readMore}
+            <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+
+        <div class="bg-navy rounded-2xl p-8 sm:p-12 reveal">
+          <div class="grid grid-cols-2 gap-8">
+            {stats.map((stat) => (
+              <StatCounter
+                client:visible
+                end={stat.value}
+                suffix={stat.suffix[locale]}
+                label={stat.label[locale]}
+                isYear={stat.isYear}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text mb-4">
+          {translations.home.servicesTitle}
+        </h2>
+        <p class="text-lg text-text-muted max-w-2xl mx-auto">
+          {translations.home.servicesSubtitle}
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {services.map((service) => (
+          <ServiceCard
+            icon={service.icon}
+            title={service.title[locale]}
+            description={service.shortDesc[locale]}
+            href={`/nl/diensten/#${service.id}`}
+            linkText={translations.home.learnMore}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-20 sm:py-24 bg-navy relative overflow-hidden">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 20% 80%, rgba(200, 151, 43, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(27, 67, 50, 0.06) 0%, transparent 50%);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          {translations.home.whyUsTitle}
+        </h2>
+        <p class="text-lg text-white/60 max-w-2xl mx-auto">
+          {translations.home.whyUsSubtitle}
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map((value) => (
+          <ValueCard
+            icon={value.icon}
+            title={value.title[locale]}
+            description={value.description[locale]}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <CTA
+    title={translations.home.ctaTitle}
+    subtitle={translations.home.ctaSubtitle}
+    buttonText={translations.home.ctaButton}
+    buttonHref="/nl/contact/"
+  />
+
+</PageLayout>
+
+<script>
+  function initScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  }
+
+  document.addEventListener('astro:page-load', initScrollReveal);
+  initScrollReveal();
+</script>

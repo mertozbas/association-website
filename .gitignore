@@ -1,0 +1,34 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+.env.local
+
+# macOS
+.DS_Store
+
+# astro
+.astro/
+
+# editor
+.vscode/
+.idea/
+
+# source files (not part of the website)
+*.pdf
+github-site.md
+/1.png
+/2.png
+/3.png
+/5.png
+/17.png
+/18.png
+WhatsApp*.jpeg

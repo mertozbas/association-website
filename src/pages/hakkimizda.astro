@@ -1,0 +1,182 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ValueCard from '../components/ValueCard.astro';
+import CTA from '../components/CTA.astro';
+import { t } from '../i18n/index';
+import { values } from '../data/company';
+
+const locale = 'tr';
+const translations = t(locale);
+---
+
+<PageLayout title={translations.about.pageTitle} description="Association of Companies hakkında bilgi edinin. Hikayemiz, misyonumuz, vizyonumuz ve temel değerlerimiz." locale={locale}>
+
+  <!-- Hero -->
+  <PageHero title={translations.about.pageTitle} locale={locale} />
+
+  <!-- Story Section -->
+  <section class="py-20 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Text Side -->
+        <div class="reveal">
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text mb-8">
+            {translations.about.storyTitle}
+          </h2>
+          <p class="text-lg text-text-muted leading-relaxed mb-6">
+            {translations.about.storyP1}
+          </p>
+          <p class="text-lg text-text-muted leading-relaxed mb-6">
+            {translations.about.storyP2}
+          </p>
+          <p class="text-lg text-text-muted leading-relaxed">
+            {translations.about.storyP3}
+          </p>
+        </div>
+
+        <!-- Company Image -->
+        <div class="reveal">
+          <div class="rounded-2xl overflow-hidden shadow-2xl">
+            <img src="/images/about/corporate.jpg" alt="Association of Companies" class="w-full h-auto object-cover aspect-[4/3]" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision Section -->
+  <section class="py-20 sm:py-24 bg-navy relative overflow-hidden">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 20% 80%, rgba(200, 151, 43, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(27, 67, 50, 0.06) 0%, transparent 50%);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Mission Card -->
+        <div class="reveal rounded-2xl bg-white/10 backdrop-blur-sm p-8 sm:p-10 border border-white/5">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 text-2xl text-gold">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m16 12-4-4-4 4" />
+                <path d="M12 16V8" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white">
+              {translations.about.missionTitle}
+            </h3>
+          </div>
+          <p class="text-lg text-white/70 leading-relaxed">
+            {translations.about.missionText}
+          </p>
+        </div>
+
+        <!-- Vision Card -->
+        <div class="reveal rounded-2xl bg-white/10 backdrop-blur-sm p-8 sm:p-10 border border-white/5">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-gold/20 text-2xl text-gold">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white">
+              {translations.about.visionTitle}
+            </h3>
+          </div>
+          <p class="text-lg text-white/70 leading-relaxed">
+            {translations.about.visionText}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="py-20 sm:py-24 bg-navy relative overflow-hidden">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 30% 50%, rgba(200, 151, 43, 0.05) 0%, transparent 60%);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          {translations.about.valuesTitle}
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {values.map((value) => (
+          <ValueCard
+            icon={value.icon}
+            title={value.title[locale]}
+            description={value.description[locale]}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="py-20 sm:py-24 bg-ivory">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-text">
+          {translations.about.timelineTitle}
+        </h2>
+      </div>
+
+      <div class="relative">
+        <!-- Vertical gold line -->
+        <div class="absolute left-6 sm:left-8 top-0 bottom-0 w-0.5 bg-gold/30"></div>
+
+        <div class="space-y-12">
+          {translations.about.timeline.map((item) => (
+            <div class="reveal relative flex items-start gap-6 sm:gap-8">
+              {/* Year badge - gold circle */}
+              <div class="relative z-10 flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gold flex items-center justify-center shadow-lg">
+                <span class="text-white font-bold text-xs sm:text-sm">{item.year}</span>
+              </div>
+
+              {/* Content */}
+              <div class="flex-1 pt-1 sm:pt-3">
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-text mb-2">
+                  {item.title}
+                </h3>
+                <p class="text-text-muted leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <CTA
+    title={translations.home.ctaTitle}
+    subtitle={translations.home.ctaSubtitle}
+    buttonText={translations.home.ctaButton}
+    buttonHref="/iletisim/"
+  />
+
+</PageLayout>
+
+<script>
+  function initScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  }
+
+  document.addEventListener('astro:page-load', initScrollReveal);
+  initScrollReveal();
+</script>

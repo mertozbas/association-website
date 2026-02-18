@@ -1,0 +1,197 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import ContactForm from '../../components/ContactForm';
+import { t } from '../../i18n/index';
+import { company } from '../../data/company';
+import { SITE_DESCRIPTION_NL } from '../../utils/constants';
+
+const locale = 'nl';
+const translations = t(locale);
+---
+
+<PageLayout
+  title={translations.contact.pageTitle}
+  description={SITE_DESCRIPTION_NL}
+  locale={locale}
+>
+
+  <!-- Page Hero -->
+  <PageHero
+    title={translations.contact.pageTitle}
+    subtitle={translations.contact.pageSubtitle}
+    locale={locale}
+  />
+
+  <!-- Contact Info + Form Section -->
+  <section class="bg-ivory py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+
+        <!-- Left Column: Contact Information -->
+        <div class="reveal">
+          <div class="mb-8">
+            <h2 class="font-heading text-3xl font-bold text-text sm:text-4xl">
+              {translations.contact.infoTitle}
+            </h2>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Address -->
+            <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10">
+                <svg class="h-6 w-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-text-muted">
+                  {translations.contact.address}
+                </h3>
+                <p class="text-text leading-relaxed">
+                  {company.address.full}, {company.address.city}
+                </p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10">
+                <svg class="h-6 w-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-text-muted">
+                  {translations.contact.phone}
+                </h3>
+                <p class="text-sm text-text-muted mb-1">{company.ceo.name} — {company.ceo.title[locale]}</p>
+                <a
+                  href={`tel:${company.phone.replace(/\s/g, '')}`}
+                  class="text-text transition-colors duration-200 hover:text-gold block"
+                >
+                  {company.phone} <span class="text-text-muted text-sm">(TR)</span>
+                </a>
+                <a
+                  href={`tel:${company.phoneNL.replace(/\s/g, '')}`}
+                  class="text-text transition-colors duration-200 hover:text-gold block"
+                >
+                  {company.phoneNL} <span class="text-text-muted text-sm">(NL)</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10">
+                <svg class="h-6 w-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-text-muted">
+                  {translations.contact.email}
+                </h3>
+                <a
+                  href={`mailto:${company.email}`}
+                  class="text-text transition-colors duration-200 hover:text-gold"
+                >
+                  {company.email}
+                </a>
+              </div>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10">
+                <svg class="h-6 w-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="mb-1 text-sm font-semibold uppercase tracking-wide text-text-muted">
+                  {translations.contact.workingHours}
+                </h3>
+                <p class="text-text">
+                  {translations.contact.workingHoursValue}
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="reveal">
+          <div class="mb-8">
+            <h2 class="font-heading text-3xl font-bold text-text sm:text-4xl">
+              {translations.contact.formTitle}
+            </h2>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+            <ContactForm client:visible locale="nl" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Maps Section -->
+  <section class="reveal bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-4">
+      <div class="mb-8 text-center">
+        <h2 class="font-heading text-3xl font-bold text-text sm:text-4xl">
+          {translations.contact.address}
+        </h2>
+      </div>
+    </div>
+    <div class="h-[400px] w-full sm:h-[500px]">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3070.5!2d37.0167!3d39.7477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQ0JzUxLjciTiAzN8KwMDEnMDAuMSJF!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Association of Companies - Esentepe Mah., Merkez/Sivas"
+        class="h-full w-full"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <CTA
+    title={translations.home.ctaTitle}
+    subtitle={translations.home.ctaSubtitle}
+    buttonText={translations.home.ctaButton}
+    buttonHref="/nl/contact/"
+  />
+
+</PageLayout>
+
+<script>
+  function initScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  }
+
+  document.addEventListener('astro:page-load', initScrollReveal);
+  initScrollReveal();
+</script>

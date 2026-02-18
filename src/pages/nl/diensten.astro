@@ -1,0 +1,173 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { t } from '../../i18n/index';
+import { services } from '../../data/services';
+
+const locale = 'nl';
+const translations = t(locale);
+---
+
+<PageLayout title={translations.services.pageTitle} description="Association of Companies diensten: petroleum, energie, edelmetalen, koper, veeteelt, slimme landbouw en kunstmatige intelligentie." locale={locale}>
+
+  <!-- Hero -->
+  <PageHero title={translations.services.pageTitle} subtitle={translations.services.pageSubtitle} locale={locale} />
+
+  <!-- Service Detail Sections -->
+  {services.map((service, index) => {
+    const isEven = index % 2 === 0;
+    const bgClass = isEven ? 'bg-ivory' : 'bg-white';
+    const imageSrc = service.image?.nl || service.image?.shared;
+
+    return (
+      <section id={service.id} class={`py-20 sm:py-24 ${bgClass}`}>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class={`reveal grid lg:grid-cols-2 gap-12 lg:gap-16 items-center ${!isEven ? 'lg:grid-flow-dense' : ''}`}>
+            {/* Image / Placeholder */}
+            <div class={`${!isEven ? 'lg:col-start-2' : ''}`}>
+              {imageSrc ? (
+                <div class="rounded-2xl overflow-hidden shadow-lg">
+                  <img
+                    src={imageSrc}
+                    alt={service.title[locale]}
+                    class="w-full h-auto object-cover aspect-[4/3]"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div class="rounded-2xl overflow-hidden shadow-lg bg-navy aspect-[4/3] flex items-center justify-center relative">
+                  <div class="absolute inset-0" style="background: radial-gradient(ellipse at center, rgba(200,151,43,0.08) 0%, transparent 70%);"></div>
+                  <div class="relative z-10 text-center">
+                    <span class="text-6xl sm:text-7xl font-bold text-gold/30 block mb-3">{service.icon}</span>
+                    <span class="text-white/40 text-sm tracking-widest uppercase">{service.title[locale]}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Text Content */}
+            <div class={`${!isEven ? 'lg:col-start-1' : ''}`}>
+              <h2 class="font-heading text-3xl sm:text-4xl font-bold text-text mb-6">
+                {service.title[locale]}
+              </h2>
+              <p class="text-lg text-text-muted leading-relaxed mb-8">
+                {service.longDesc[locale]}
+              </p>
+
+              {/* Key Features */}
+              <h3 class="font-heading text-xl font-bold text-text mb-4">
+                {translations.services.keyFeatures}
+              </h3>
+              <ul class="space-y-3">
+                {service.features[locale].map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <span class="flex-shrink-0 mt-1.5 w-2 h-2 rounded-full bg-gold"></span>
+                    <span class="text-text-muted leading-relaxed">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- Process Section -->
+  <section class="py-20 sm:py-24 bg-navy relative overflow-hidden">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 20% 80%, rgba(200, 151, 43, 0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(27, 67, 50, 0.06) 0%, transparent 50%);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+          {translations.services.processTitle}
+        </h2>
+      </div>
+
+      <!-- Desktop: Horizontal 4-step process -->
+      <div class="reveal hidden md:block">
+        <div class="relative">
+          {/* Connecting line */}
+          <div class="absolute top-8 left-[calc(12.5%+1rem)] right-[calc(12.5%+1rem)] h-0.5 bg-gold/30"></div>
+
+          <div class="grid grid-cols-4 gap-6">
+            {translations.services.processSteps.map((step, index) => (
+              <div class="relative text-center">
+                {/* Numbered circle */}
+                <div class="relative z-10 mx-auto w-16 h-16 rounded-full bg-gold flex items-center justify-center shadow-lg mb-6">
+                  <span class="text-white text-xl font-bold">{index + 1}</span>
+                </div>
+                {/* Title */}
+                <h3 class="font-heading text-lg font-bold text-white mb-3">
+                  {step.title}
+                </h3>
+                {/* Description */}
+                <p class="text-sm text-white/60 leading-relaxed">
+                  {step.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile: Vertical steps -->
+      <div class="reveal md:hidden">
+        <div class="relative">
+          {/* Vertical connecting line */}
+          <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gold/30"></div>
+
+          <div class="space-y-10">
+            {translations.services.processSteps.map((step, index) => (
+              <div class="relative flex items-start gap-6">
+                {/* Numbered circle */}
+                <div class="relative z-10 flex-shrink-0 w-12 h-12 rounded-full bg-gold flex items-center justify-center shadow-lg">
+                  <span class="text-white text-lg font-bold">{index + 1}</span>
+                </div>
+                {/* Content */}
+                <div class="flex-1 pt-1">
+                  <h3 class="font-heading text-lg font-bold text-white mb-2">
+                    {step.title}
+                  </h3>
+                  <p class="text-sm text-white/60 leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <CTA
+    title={translations.home.ctaTitle}
+    subtitle={translations.home.ctaSubtitle}
+    buttonText={translations.home.ctaButton}
+    buttonHref="/nl/contact/"
+  />
+
+</PageLayout>
+
+<script>
+  function initScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  }
+
+  document.addEventListener('astro:page-load', initScrollReveal);
+  initScrollReveal();
+</script>
